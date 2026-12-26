@@ -2,8 +2,8 @@ The next total eclipse of the Moon is on 31 December 2028, nearly three years af
 
 ## What stands out
 
-- **The wait has partial eclipses in it.** On 28 August 2026 the shadow covered 93% of the Moon's width. Two smaller partial eclipses follow on 12 January and 6 July 2028. At the middle of the total one on 31 December 2028 the Moon is overhead in southern China.
-- **The long one is in June 2029.** On 26 June 2029 the Moon spends 102 minutes fully inside Earth's dark shadow. No later one this century is longer; the next to beat it, by seconds, is on 28 May 2105.
+- **The wait has partial eclipses in it.** On 28 August 2026 the shadow covered 93% of the Moon's width. Two smaller partial eclipses follow on 12 January and 6 July 2028. The total one on 31 December 2028 can be seen from Europe, Africa, Asia, Australia and the Pacific, but not from most of the Americas; at its middle the Moon is overhead in southern China.
+- **The long one is in June 2029.** On 26 June 2029 the Moon spends 102 minutes fully inside Earth's dark shadow. This one is for the Americas (the night of 25 to 26 June), Europe, Africa and the Middle East. No later one this century is longer; the next to beat it, by seconds, is on 28 May 2105.
 - **Nothing up to the year 3000 beats July 2000.** Totality on 16 July 2000 lasted 106.4 minutes, and no eclipse from then to the year 3000 lasts longer. The longest in the whole list, on 31 May 318, was 106.6 minutes; the shortest, on 17 October 1529, was under two.
 - **Total eclipses come in waves.** There were 60 from 1701 to 1800 and there are 85 from 2001 to 2100. Over the 50 centuries the count runs from 57 to 89.
 - **When they are common, they are shorter.** In every century with 80 or more total eclipses, totality averages under 73 minutes. In every century with 62 or fewer, it averages over 86.
@@ -42,7 +42,7 @@ Two columns of the original are left out: the count of lunar months since Januar
 - **Old and far-off times are estimates.** Earth's rotation changes in ways nobody can predict exactly. NASA puts the likely error at about an hour in 2000 BCE and half an hour in 3000 CE. This shifts the time of day and the places that can see an eclipse, not how long totality lasts.
 - **Old dates use the old calendar.** Dates up to 4 October 1582 are in the Julian calendar, later ones in the Gregorian. Many programs cannot read years before 1 as dates, so those columns are text.
 - **Borderline types depend on the method.** Earth's shadow has a blurred edge, and NASA uses one of two common rules for its size (Danjon's). By the other, a few very shallow eclipses change type (3 March 1988 is penumbral here and partial there), and some of the faintest are eclipses there but not listed here.
-- **An eclipse in the list may not be visible where you are.** It can be seen only where the Moon is up at the time.
+- **An eclipse in the list may not be visible where you are.** It can be seen only where the Moon is up at the time. NASA's [table for 2021 to 2030](https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html) says where each of the next ones can be seen.
 
 ## Source and licence
 
