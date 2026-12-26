@@ -1,0 +1,446 @@
+{
+  "name": "lunar-eclipses",
+  "title": "Lunar Eclipses, 2000 BCE to 3000 CE",
+  "description": "After March 2026 the Moon is not fully eclipsed again until 31 December 2028. Six months later comes a total eclipse lasting 102 minutes, and no later one this century is longer. Date, type and length of totality for all 12,064 lunar eclipses from 2000 BCE to 3000 CE, as calculated by NASA.",
+  "status": "structured",
+  "keywords": [
+    "lunar eclipses",
+    "lunar eclipse dates",
+    "next total lunar eclipse",
+    "blood moon dates",
+    "eclipse catalog",
+    "length of totality",
+    "moon",
+    "astronomy",
+    "NASA eclipse data"
+  ],
+  "licenses": [
+    {
+      "name": "Free to reproduce with credit",
+      "title": "Permission is freely granted to reproduce this data when accompanied by an acknowledgment (NASA eclipse web site)",
+      "path": "https://eclipse.gsfc.nasa.gov/LEcat5/LEcatkey.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NASA, Five Millennium Catalog of Lunar Eclipses (Espenak and Meeus)",
+      "path": "https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-26"
+  },
+  "resources": [
+    {
+      "name": "total-eclipses-2025-2033",
+      "title": "Total lunar eclipses, 2025 to 2033",
+      "description": "The ten total lunar eclipses from 2025 to 2033, with the time and the length of totality",
+      "path": "data/total-eclipses-2025-2033.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "eclipse",
+            "type": "string",
+            "description": "Date in words"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the middle of the eclipse; the same in Universal Time"
+          },
+          {
+            "name": "time_ut",
+            "type": "string",
+            "description": "Time of the middle of the eclipse in Universal Time, HH:MM"
+          },
+          {
+            "name": "totality_minutes",
+            "type": "number",
+            "description": "How long the whole Moon is inside the dark inner shadow, in minutes"
+          },
+          {
+            "name": "totality_minutes_rounded",
+            "type": "integer",
+            "description": "The same, to the nearest minute"
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    },
+    {
+      "name": "eclipses-by-century",
+      "title": "Lunar eclipses by century",
+      "description": "Number of lunar eclipses of each type in each of 50 centuries, with the longest and average totality",
+      "path": "data/eclipses-by-century.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "century",
+            "type": "string",
+            "description": "The hundred years counted, such as 2001 to 2100 CE"
+          },
+          {
+            "name": "start_year",
+            "type": "integer",
+            "description": "First year of the century, counted with a year 0 (-1999 = 2000 BCE)"
+          },
+          {
+            "name": "total_eclipses",
+            "type": "integer",
+            "description": "Number of total lunar eclipses"
+          },
+          {
+            "name": "partial_eclipses",
+            "type": "integer",
+            "description": "Number of partial lunar eclipses"
+          },
+          {
+            "name": "penumbral_eclipses",
+            "type": "integer",
+            "description": "Number of penumbral lunar eclipses"
+          },
+          {
+            "name": "all_eclipses",
+            "type": "integer",
+            "description": "Number of lunar eclipses of all three types"
+          },
+          {
+            "name": "longest_totality_minutes",
+            "type": "number",
+            "description": "Longest totality in the century, in minutes"
+          },
+          {
+            "name": "mean_totality_minutes",
+            "type": "number",
+            "description": "Average totality of the century's total eclipses, in minutes"
+          }
+        ],
+        "primaryKey": [
+          "start_year"
+        ]
+      }
+    },
+    {
+      "name": "all-lunar-eclipses",
+      "title": "All lunar eclipses, 2000 BCE to 3000 CE",
+      "description": "One row for each of the 12,064 lunar eclipses, in date order",
+      "path": "data/all-lunar-eclipses.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "string",
+            "description": "Date of the middle of the eclipse, YYYY-MM-DD, as NASA lists it. Years before 1 CE are 0 or negative: 0000 is 1 BCE, -0001 is 2 BCE. Julian calendar up to 4 October 1582, Gregorian from 15 October 1582",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the eclipse, counted with a year 0 (0 = 1 BCE, -1999 = 2000 BCE)"
+          },
+          {
+            "name": "year_name",
+            "type": "string",
+            "description": "The same year in words, such as 2000 BCE or 2028 CE"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Total: the whole Moon enters Earth's dark inner shadow. Partial: part of it does. Penumbral: the Moon crosses only the faint outer shadow",
+            "constraints": {
+              "enum": [
+                "Total",
+                "Partial",
+                "Penumbral"
+              ]
+            }
+          },
+          {
+            "name": "totality_minutes",
+            "type": "number",
+            "description": "How long the whole Moon is inside the dark inner shadow, in minutes. Empty unless the eclipse is total"
+          },
+          {
+            "name": "partial_minutes",
+            "type": "number",
+            "description": "How long any of the Moon is inside the inner shadow, totality included, in minutes. Empty for penumbral eclipses"
+          },
+          {
+            "name": "penumbral_minutes",
+            "type": "number",
+            "description": "The whole eclipse from first to last touch of the outer shadow, in minutes"
+          },
+          {
+            "name": "date_ut",
+            "type": "string",
+            "description": "Date of the middle of the eclipse in Universal Time (close to GMT), worked out here from the date, time_td and delta_t_seconds. Same format and calendar as date; can differ from it by a day"
+          },
+          {
+            "name": "time_ut",
+            "type": "string",
+            "description": "Time of the middle of the eclipse in Universal Time, HH:MM, to the nearest minute. Worked out here as time_td minus delta_t_seconds"
+          },
+          {
+            "name": "time_td",
+            "type": "string",
+            "description": "The same moment in Dynamical Time, the even clock astronomers use, HH:MM:SS, as NASA lists it"
+          },
+          {
+            "name": "delta_t_seconds",
+            "type": "integer",
+            "description": "Dynamical Time minus Universal Time, in seconds: the drift of Earth's slowing rotation. An estimate for the distant past and the future"
+          },
+          {
+            "name": "umbral_magnitude",
+            "type": "number",
+            "description": "How deep the Moon goes into the inner shadow at the middle of the eclipse, in Moon widths. 1 or more is total, below 0 is a miss (penumbral)"
+          },
+          {
+            "name": "penumbral_magnitude",
+            "type": "number",
+            "description": "How deep the Moon goes into the outer shadow at the middle of the eclipse, in Moon widths. 1 or more is fully inside"
+          },
+          {
+            "name": "gamma",
+            "type": "number",
+            "description": "Closest distance of the Moon's centre from the middle of Earth's shadow, in Earth radii; negative when the Moon passes south"
+          },
+          {
+            "name": "detail",
+            "type": "string",
+            "description": "NASA's extra note, where it gives one: which side of the shadow's middle the Moon passes in a central total eclipse, a penumbral eclipse with the whole Moon in the outer shadow, or the first or last eclipse of a Saros series"
+          },
+          {
+            "name": "saros_series",
+            "type": "integer",
+            "description": "Number of the Saros series, a family of similar eclipses about 18 years 11 days apart"
+          },
+          {
+            "name": "zenith_latitude",
+            "type": "integer",
+            "description": "Latitude where the Moon is straight overhead at the middle of the eclipse, in degrees; south is negative"
+          },
+          {
+            "name": "zenith_longitude",
+            "type": "integer",
+            "description": "Longitude where the Moon is straight overhead at the middle of the eclipse, in degrees; west is negative"
+          },
+          {
+            "name": "catalog_number",
+            "type": "integer",
+            "description": "NASA's number for the eclipse, 1 to 12064",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "catalog_number"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "total-eclipses-ahead",
+      "title": "After March 2026, there is no total eclipse of the Moon until the last day of 2028",
+      "description": "The wait from 3 March 2026 to 31 December 2028 is nearly three years. The one after that, on 26 June 2029, lasts 102 minutes. Each upright line is a total lunar eclipse from 2025 to 2033; its height is how long the whole Moon stays in Earth's dark shadow.",
+      "resourceName": "total-eclipses-2025-2033",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "dateFields": [
+          "date"
+        ],
+        "x": {
+          "label": null,
+          "tickFormat": "%Y"
+        },
+        "y": {
+          "label": "Minutes of totality",
+          "tickFormat": "d",
+          "domain": [
+            0,
+            120
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "value",
+            "stroke": "#8b929d",
+            "tip": false,
+            "staticData": [
+              {
+                "date": "2024-07-01",
+                "value": 0
+              },
+              {
+                "date": "2034-06-30",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "type": "ruleX",
+            "x": "date",
+            "y1": 0,
+            "y2": "totality_minutes",
+            "stroke": "#8b929d",
+            "tip": false
+          },
+          {
+            "type": "dot",
+            "x": "date",
+            "y": "totality_minutes",
+            "fill": "#111827",
+            "r": 5
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "value",
+            "text": "label",
+            "staticData": [
+              {
+                "date": "2026-03-03",
+                "value": 58.3,
+                "label": "Mar 2026"
+              }
+            ],
+            "dx": 9,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "value",
+            "text": "label",
+            "staticData": [
+              {
+                "date": "2028-12-31",
+                "value": 71.3,
+                "label": "Dec 2028"
+              }
+            ],
+            "dx": -9,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "value",
+            "text": "label",
+            "staticData": [
+              {
+                "date": "2029-06-26",
+                "value": 101.9,
+                "label": "June 2029: 102 minutes"
+              }
+            ],
+            "dy": -14
+          }
+        ]
+      }
+    },
+    {
+      "name": "total-eclipses-by-century",
+      "title": "Total lunar eclipses come in waves: 60 from 1701 to 1800, 85 from 2001 to 2100",
+      "description": "The count swings between 57 and 89 a century, with a peak every five or six centuries, from 2000 BCE to 3000 CE. In the crowded centuries totality is shorter: about 70 minutes on average, against about 90 in the sparse ones.",
+      "resourceName": "eclipses-by-century",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "x": {
+          "label": "First year of the century (minus = BCE)",
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "Total eclipses in the century",
+          "tickFormat": "d",
+          "domain": [
+            0,
+            105
+          ]
+        },
+        "marks": [
+          {
+            "type": "areaY",
+            "x": "start_year",
+            "y": "total_eclipses",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "start_year",
+            "y": "total_eclipses",
+            "stroke": "#111827"
+          },
+          {
+            "type": "dot",
+            "x": "start_year",
+            "y": "value",
+            "fill": "#111827",
+            "r": 5,
+            "tip": false,
+            "staticData": [
+              {
+                "start_year": 1701,
+                "value": 60
+              },
+              {
+                "start_year": 2001,
+                "value": 85
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "start_year",
+            "y": "value",
+            "text": "label",
+            "staticData": [
+              {
+                "start_year": 2001,
+                "value": 85,
+                "label": "2001 to 2100: 85"
+              }
+            ],
+            "dy": -14
+          },
+          {
+            "type": "text",
+            "x": "start_year",
+            "y": "value",
+            "text": "label",
+            "staticData": [
+              {
+                "start_year": 1701,
+                "value": 60,
+                "label": "1701 to 1800: 60"
+              }
+            ],
+            "dy": 16
+          }
+        ]
+      }
+    }
+  ]
+}
